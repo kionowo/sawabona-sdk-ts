@@ -2,7 +2,7 @@
  * `plan` and `tier` are two different facts, on every path.
  *
  * Sawabona stores both on the plan row: `slug` identifies the PRODUCT's plan
- * (`kk_harmony`), `tier` is the commercial level (`tier2`) that every product
+ * (`acme_harmony`), `tier` is the commercial level (`tier2`) that every product
  * shares at that rank — `widget_harmony`, `litatoli_harmony` and
  * `pimatika_harmony` are all `tier2`. A consumer keyed by slug cannot work
  * from the level alone: it sees `tier2` and cannot tell which product's plan
@@ -34,10 +34,10 @@ test("the two dimensions stay apart on a result", () => {
     token: "t",
     features: [],
     source: "online",
-    plan: "kk_harmony",
+    plan: "acme_harmony",
     tier: "tier2",
   };
-  assert.equal(r.plan, "kk_harmony");
+  assert.equal(r.plan, "acme_harmony");
   assert.equal(r.tier, "tier2");
   assert.notEqual(r.plan, r.tier, "collapsing the two loses the product dimension");
 });
@@ -48,7 +48,7 @@ test("an unknown level reads as unknown, not as a guess", () => {
     token: "t",
     features: [],
     source: "online",
-    plan: "kk_harmony",
+    plan: "acme_harmony",
   };
   assert.equal(r.tier, undefined, "never inferred from how the slug is spelled");
 });
@@ -58,13 +58,13 @@ test("the tier is parsed from a signed envelope", () => {
     JSON.stringify({
       license_id: "lid",
       tenant_id: "tid",
-      product_slug: "kumbukumbu",
-      plan: "kk_harmony",
+      product_slug: "acme",
+      plan: "acme_harmony",
       tier: "tier2",
-      plan_name: "Kumbukumbu HARMONY",
+      plan_name: "Acme HARMONY",
     }),
   ) as EntitlementClaims;
-  assert.equal(claims.plan, "kk_harmony");
+  assert.equal(claims.plan, "acme_harmony");
   assert.equal(claims.tier, "tier2");
 });
 
@@ -73,9 +73,9 @@ test("an envelope signed before the field existed still loads", () => {
     JSON.stringify({
       license_id: "lid",
       tenant_id: "tid",
-      product_slug: "kumbukumbu",
+      product_slug: "acme",
       plan: "tier2",
-      plan_name: "Kumbukumbu HARMONY",
+      plan_name: "Acme HARMONY",
     }),
   ) as EntitlementClaims;
   assert.equal(claims.tier, undefined);
@@ -88,12 +88,12 @@ test("a cache written before this change still loads", () => {
     token: "t",
     features: ["tier2"],
     expiresAt: "2030-01-01T00:00:00Z",
-    plan: "kk_harmony",
-    planName: "Kumbukumbu HARMONY",
+    plan: "acme_harmony",
+    planName: "Acme HARMONY",
   };
   const c = legacy as CachedToken;
   assert.equal(c.tier, undefined, "absent means unknown, not a guessed level");
-  assert.equal(c.plan, "kk_harmony");
+  assert.equal(c.plan, "acme_harmony");
 });
 
 test("the client reads the tier on all four paths and persists it", () => {
