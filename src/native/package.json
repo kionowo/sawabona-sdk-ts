@@ -1,0 +1,13 @@
+{
+  "name": "sawabona-sdk-ts-wasm",
+  "description": "wasm-bindgen binding of the sawabona-proof kernel for the TypeScript SDK — the proof runs the same Rust crate as the server, so it is byte-identical.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "files": [
+    "sawabona_proof_bg.wasm",
+    "sawabona_proof.js",
+    "sawabona_proof.d.ts"
+  ],
+  "main": "sawabona_proof.js",
+  "types": "sawabona_proof.d.ts"
+}

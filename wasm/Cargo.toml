@@ -1,0 +1,26 @@
+[package]
+name = "sawabona-sdk-ts-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "wasm-bindgen binding of the sawabona-proof kernel for the TypeScript SDK — the proof runs the same Rust crate as the server, so it is byte-identical."
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Shared geometric-proof kernel — same crate the server, the Rust SDK and the
+# Python SDK use, taken from the `sawabona` repository checked out beside this one.
+sawabona-proof = { path = "../../sawabona/sawabona-proof" }
+wasm-bindgen = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+# The kernel pulls `rand`/`getrandom`; on wasm32 the linker needs getrandom's
+# JS backend even though the proof path is fully deterministic and never draws
+# from it.
+getrandom = { version = "0.2", features = ["js"] }
+
+[profile.release]
+opt-level = "s"
+lto = true

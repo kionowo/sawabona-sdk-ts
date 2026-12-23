@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+.env
+
+# Rust build cache of the wasm binding; the shipped module is src/native/.
+wasm/target/
