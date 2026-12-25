@@ -235,11 +235,12 @@ jobs:
       - name: Publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          TARBALL: pkg/${{ needs.pack.outputs.tarball }}
+          # ./ matters: npm reads a bare dir/name.tgz as a GitHub user/repo.
+          TARBALL: ./pkg/${{ needs.pack.outputs.tarball }}
           VERSION: ${{ needs.notes.outputs.version }}
         run: |
           set -euo pipefail
-          [ "$TARBALL" = "pkg/sawabona-sdk-$VERSION.tgz" ] || {
+          [ "$TARBALL" = "./pkg/sawabona-sdk-$VERSION.tgz" ] || {
             echo "::error::$TARBALL is not version $VERSION"; exit 1; }
           npm publish "$TARBALL" --provenance --access public
 
