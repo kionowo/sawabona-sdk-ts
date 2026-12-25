@@ -15,7 +15,7 @@ cd sawabona-sdk-ts
 npm ci
 npm run build:wasm
 npm run build
-npm pack                 # then: npm install /path/to/sawabona-sdk-0.2.0.tgz
+npm pack                 # then: npm install /path/to/sawabona-sdk-0.1.0.tgz
 ```
 
 ## Quick Start
@@ -417,7 +417,8 @@ const portal = await billing.billingPortalUrl({
 ## Related SDKs
 
 Nine languages share the same kernel and surface; the list is in the engine's
-[SDK index](https://docs.sawabona.dev/SDKS/). None is on a public registry yet.
+[SDK index](https://docs.sawabona.dev/SDKS/). The Python and Rust SDKs are on
+PyPI and crates.io; this one builds from its repository.
 
 ## License
 
