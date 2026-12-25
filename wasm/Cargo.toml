@@ -10,8 +10,9 @@ crate-type = ["cdylib"]
 
 [dependencies]
 # Shared geometric-proof kernel — same crate the server, the Rust SDK and the
-# Python SDK use, taken from the `sawabona` repository checked out beside this one.
-sawabona-proof = { path = "../../sawabona/sawabona-proof" }
+# Python SDK use, from crates.io, so the module builds without an engine
+# checkout. Cargo.lock pins the exact version and checksum.
+sawabona-proof = "0.1"
 wasm-bindgen = "0.2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

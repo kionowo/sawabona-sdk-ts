@@ -1,27 +1,56 @@
 {
   "name": "sawabona-sdk",
   "version": "0.1.0",
-  "description": "TypeScript SDK for Sawabona license validation, feature gating, and usage tracking",
+  "description": "Node.js SDK for Sawabona licence validation, signed entitlements, offline tokens, feature gating and usage tracking",
+  "license": "Apache-2.0",
+  "author": "Kionowo <support@sawabona.dev>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kionowo/sawabona-sdk-ts.git"
+    "url": "git+https://github.com/kionowo/sawabona-sdk-ts.git"
   },
-  "homepage": "https://sawabona.dev",
-  "keywords": ["licensing", "sdk", "sawabona", "validation", "typescript"],
+  "homepage": "https://github.com/kionowo/sawabona-sdk-ts#readme",
+  "bugs": {
+    "url": "https://github.com/kionowo/sawabona-sdk-ts/issues"
+  },
+  "keywords": [
+    "sawabona",
+    "licensing",
+    "license",
+    "licence",
+    "license-validation",
+    "entitlement",
+    "offline-license",
+    "feature-flags",
+    "usage-tracking",
+    "sdk",
+    "typescript",
+    "webassembly"
+  ],
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.js"
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
     },
     "./server": {
-      "types": "./dist/server.d.ts",
-      "import": "./dist/server.mjs",
-      "require": "./dist/server.js"
-    }
+      "import": {
+        "types": "./dist/server.d.mts",
+        "default": "./dist/server.mjs"
+      },
+      "require": {
+        "types": "./dist/server.d.ts",
+        "default": "./dist/server.js"
+      }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
@@ -29,13 +58,13 @@
     "NOTICE"
   ],
   "engines": {
-    "node": ">=16"
+    "node": ">=18"
   },
   "scripts": {
     "build:wasm": "cd wasm && wasm-pack build --target nodejs --out-dir ../src/native --out-name sawabona_proof",
     "build": "tsup",
     "test": "tsx --test test/*.test.ts",
-    "prepublishOnly": "npm run build:wasm && npm run build"
+    "prepack": "npm run build"
   },
   "dependencies": {
     "node-fetch": "^3.3.0"
@@ -45,6 +74,5 @@
     "tsup": "^8.0.0",
     "tsx": "^4.7.0",
     "typescript": "^5.3.0"
-  },
-  "license": "Apache-2.0"
+  }
 }

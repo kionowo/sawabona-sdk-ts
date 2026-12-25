@@ -4,19 +4,32 @@ TypeScript/Node.js SDK for validating [Sawabona](https://sawabona.dev) licenses 
 
 ## Installation
 
-Not on npm yet. Build it from this repository, checked out beside the
-`sawabona` repository — the proof kernel is compiled to WebAssembly from
-`../sawabona/sawabona-proof`, which needs a Rust toolchain and `wasm-pack`:
+```bash
+npm install sawabona-sdk
+```
+
+Node.js 18 or later, from an ES module (`import`) or CommonJS (`require`),
+with TypeScript types for both. The proof kernel ships inside the package as
+WebAssembly; there is no native addon and no install script.
+
+### From a checkout
+
+For contributors. The compiled kernel (`src/native/`) is committed, so
+building and testing need no Rust. The tests read the engine's conformance
+vectors and Known-Answer Tests from a `sawabona` checkout beside this one:
 
 ```bash
 git clone https://github.com/kionowo/sawabona.git
 git clone https://github.com/kionowo/sawabona-sdk-ts.git
 cd sawabona-sdk-ts
 npm ci
-npm run build:wasm
 npm run build
-npm pack                 # then: npm install /path/to/sawabona-sdk-0.1.0.tgz
+npm test
 ```
+
+`npm run build:wasm` rebuilds `src/native/` from `wasm/`, which takes the
+`sawabona-proof` kernel from crates.io; it needs a Rust toolchain with the
+`wasm32-unknown-unknown` target and `wasm-pack`.
 
 ## Quick Start
 
@@ -410,15 +423,17 @@ const portal = await billing.billingPortalUrl({
 
 ## Requirements
 
-- Node.js >= 16
-- Uses `node:crypto` for HMAC/SHA-256 (no native addons)
-- Falls back to `node-fetch` on Node < 18
+- Node.js >= 18. Node only: the WebAssembly kernel is read from the package's
+  own directory with `node:fs`, so the SDK does not run in a browser, and it
+  uses WebAssembly reference types, which Node 16 cannot load.
+- Uses `node:crypto` for Ed25519, HMAC and SHA-256, and the global `fetch`
+  (no native addons)
 
 ## Related SDKs
 
 Nine languages share the same kernel and surface; the list is in the engine's
-[SDK index](https://docs.sawabona.dev/SDKS/). The Python and Rust SDKs are on
-PyPI and crates.io; this one builds from its repository.
+[SDK index](https://docs.sawabona.dev/SDKS/). The Python, Rust and TypeScript
+SDKs are on PyPI, crates.io and npm.
 
 ## License
 

@@ -14,5 +14,12 @@ export default defineConfig({
   // bundled — keep it external and ship the generated `native/` dir alongside
   // the bundle so the relative require resolves at runtime.
   external: [/\/native\//],
-  onSuccess: "cp -r src/native dist/native",
+  // Only the runtime files: the glue, the module, and the package.json that
+  // keeps the glue CommonJS whatever the root declares. Never wasm-pack's
+  // `.gitignore` (`*`): npm honours a nested .gitignore when it packs, and
+  // would leave the whole directory out of the tarball. Emptied first, so a
+  // stale `dist/native` cannot turn the copy into `dist/native/native`.
+  onSuccess:
+    "rm -rf dist/native && mkdir -p dist/native && " +
+    "cp src/native/sawabona_proof.js src/native/sawabona_proof_bg.wasm src/native/package.json dist/native/",
 });
