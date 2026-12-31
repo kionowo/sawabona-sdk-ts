@@ -1,7 +1,7 @@
 /**
  * Regression tests for cache-vs-authoritative-denial semantics.
  *
- * Comment 2: SDKs must NOT return cache-backed success when the server
+ * SDKs must NOT return cache-backed success when the server
  * is reachable and authoritatively rejects the license (HTTP 400/401/403).
  *
  * Run with:
@@ -71,7 +71,7 @@ test("revoked license does not return cache-backed success when server is reacha
   }
 });
 
-// Comment 1: a challenge-stage denial (400/401/403/404) is authoritative — the
+// A challenge-stage denial (400/401/403/404) is authoritative — the
 // server refuses to even issue a challenge for a revoked/unknown key. It must
 // NOT retry and must NOT fall back to a (still valid) cached entitlement, and
 // the cached token must be invalidated. Previously the challenge stage threw a
